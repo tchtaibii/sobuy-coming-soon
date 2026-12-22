@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SO BUY — Coming soon</title>
+  <meta name="description" content="SO BUY is the marketplace and checkout for independent sellers: digital products, services and goods, sold to buyers anywhere. Launching soon.">
+  <meta name="theme-color" content="#FFFDF7">
+  <link rel="canonical" href="https://sobuy.io/">
+  <meta property="og:title" content="SO BUY — Coming soon">
+  <meta property="og:description" content="The marketplace and checkout for independent sellers. Launching soon.">
+  <meta property="og:url" content="https://sobuy.io/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Satoshi (Fontshare, ITF Free Font License, see assets/Satoshi-LICENSE.txt) */
+    @font-face {
+      font-family: "Satoshi";
+      src: url("assets/Satoshi-Variable.woff2") format("woff2");
+      font-weight: 300 900;
+      font-display: swap;
+    }
+    :root {
+      --ink: #0B0F2D;
+      --paper: #FFFDF7;
+      --purple: #7A3FF2;
+      --sun: #FFD83D;
+      --mint: #22E3A7;
+      --pink: #FF4FA3;
+      --lavender: #F2EEFF;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--sun); color: var(--ink); }
+    a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; border-radius: 6px; }
+
+    header, main, footer { width: 100%; max-width: 1200px; margin: 0 auto; padding-inline: 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 28px; letter-spacing: -0.02em; text-decoration: none; }
+    .brand img { height: 34px; width: auto; }
+    .tag {
+      border: 2px solid var(--ink); border-radius: 999px; background: var(--sun);
+      padding: 6px 14px; font-weight: 800; font-size: 15px; box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      align-content: center;
+      gap: 48px;
+      padding-block: 32px 64px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(56px, 9vw, 112px);
+      line-height: 0.9;
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+    .mark { position: relative; display: inline-block; isolation: isolate; white-space: nowrap; }
+    .mark::before {
+      content: ""; position: absolute; z-index: -1; left: -6px; right: -6px; bottom: 6%; height: 34%;
+      background: var(--sun); border-radius: 6px; transform: rotate(-1deg);
+    }
+    .lede { margin: 28px 0 0; max-width: 46ch; font-size: 21px; line-height: 1.55; color: rgb(11 15 45 / 0.82); }
+    .kinds { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; padding: 0; list-style: none; }
+    .kinds li {
+      border: 2px solid var(--ink); border-radius: 999px; padding: 8px 16px;
+      font-weight: 800; font-size: 16px; box-shadow: 3px 3px 0 var(--ink);
+    }
+    .kinds li:nth-child(1) { background: var(--sun); }
+    .kinds li:nth-child(2) { background: var(--mint); }
+    .kinds li:nth-child(3) { background: var(--pink); }
+    .contact { margin: 36px 0 0; font-size: 17px; }
+    .contact a { font-weight: 800; }
+
+    /* Product stickers that deal themselves onto the table once, on load. */
+    .stack { position: relative; height: 480px; width: 100%; max-width: 500px; justify-self: center; }
+    .card {
+      position: absolute; width: 52%; background: #fff; padding: 16px;
+      border: 2px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--ink);
+      transform: rotate(var(--r)); animation: deal 700ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d);
+    }
+    .card .art { height: 110px; border: 2px solid var(--ink); border-radius: 14px; display: grid; place-items: center; }
+    .card .art svg { width: 40px; height: 40px; }
+    .card p { margin: 12px 0 0; font-weight: 900; font-size: 17px; line-height: 1.2; }
+    .card .row { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; }
+    .card .pill { border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 800; }
+    .card .price { font-weight: 900; font-size: 18px; font-variant-numeric: tabular-nums; }
+    .c1 { left: 0; top: 2%; --r: -7deg; --d: 80ms; }
+    .c2 { right: 0; top: 22%; width: 48%; --r: 6deg; --d: 200ms; }
+    .c3 { left: 20%; bottom: 2%; --r: -2deg; --d: 320ms; }
+    .c1 .art { background: var(--sun); }
+    .c2 .art { background: var(--mint); }
+    .c3 .art { background: var(--pink); }
+    .soon {
+      position: absolute; right: 2%; bottom: 12%; display: inline-flex; align-items: center; gap: 8px;
+      background: var(--purple); color: #fff; font-weight: 900; font-size: 16px; padding: 8px 16px;
+      border: 2px solid var(--ink); border-radius: 999px; box-shadow: 4px 4px 0 var(--ink);
+      transform: rotate(var(--r)); --r: 8deg; --d: 520ms; animation: deal 700ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d);
+    }
+    @keyframes deal {
+      from { opacity: 0; transform: translateY(40px) rotate(0deg) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) rotate(var(--r)) scale(1); }
+    }
+
+    footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      padding-block: 24px 32px; border-top: 2px solid var(--ink); font-size: 15px; color: rgb(11 15 45 / 0.75);
+    }
+
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; gap: 24px; padding-top: 8px; }
+      .stack { height: 420px; max-width: 440px; }
+    }
+    @media (max-width: 480px) {
+      header { padding-block: 20px; }
+      .brand { font-size: 24px; }
+      .brand img { height: 28px; }
+      .lede { font-size: 19px; }
+      .stack { height: 440px; }
+      .c2 { top: 18%; }
+      .c3 { left: 10%; bottom: 0; }
+      .soon { right: 0; bottom: 26%; }
+      .card { padding: 12px; }
+      .card .art { height: 84px; }
+      .card p { font-size: 15px; }
+      .card .price { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .soon { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="SO BUY">
+      <img src="assets/logo.svg" alt="" width="48" height="34">
+      SO BUY
+    </a>
+    <span class="tag">Launching soon</span>
+  </header>
+
+  <main>
+    <section>
+      <h1>Sell anything. <span class="mark">Get paid</span> anywhere.</h1>
+      <p class="lede">
+        SO BUY is the marketplace and checkout for independent sellers. Open a store, sell to buyers anywhere, and talk to every customer after the sale.
+        We&rsquo;re putting the finishing touches on it.
+      </p>
+      <ul class="kinds" aria-label="What you'll be able to sell">
+        <li>Digital products</li>
+        <li>Services</li>
+        <li>Physical goods</li>
+      </ul>
+      <p class="contact">Want to sell on SO BUY? Write to <a href="mailto:legal@sobuy.io">legal@sobuy.io</a>.</p>
+    </section>
+
+    <div class="stack" aria-hidden="true">
+      <div class="card c1">
+        <div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></div>
+        <p>Brand starter kit</p>
+        <div class="row"><span class="pill">Digital</span><span class="price">29 USD</span></div>
+      </div>
+      <div class="card c2">
+        <div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <p>Portfolio review call</p>
+        <div class="row"><span class="pill">Service</span><span class="price">80 EUR</span></div>
+      </div>
+      <div class="card c3">
+        <div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></svg></div>
+        <p>Risograph print, A3</p>
+        <div class="row"><span class="pill">Physical</span><span class="price">35 GBP</span></div>
+      </div>
+      <span class="soon">Coming soon</span>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="y">2026</span> SO BUY &middot; sobuy.io</span>
+    <span>The marketplace for independent sellers.</span>
+  </footer>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
