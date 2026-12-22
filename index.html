@@ -76,7 +76,24 @@
     .lede { margin: 22px auto 0; max-width: 520px; font-size: 19px; line-height: 1.55; color: rgb(255 255 255 / 0.8); animation: rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
 
     /* The payment flow: a light runs along the bar and each step comes into focus as it passes. */
-    .flow { margin-top: 64px; width: 100%; max-width: 760px; animation: rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
+    .flow { position: relative; margin-top: 64px; width: 100%; max-width: 760px; padding: 34px 0 30px; animation: rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
+    /* Frosted glass over the flow: the light still travels underneath, but the steps can't be read yet. */
+    .flow-inner { filter: blur(3px); }
+    .glass {
+      position: absolute; inset: 0; border-radius: 22px; pointer-events: none;
+      background: linear-gradient(135deg, rgb(255 255 255 / 0.10), rgb(255 255 255 / 0.03));
+      -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid rgb(255 255 255 / 0.16);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 24px 60px -24px rgb(0 0 0 / 0.6);
+      overflow: hidden;
+    }
+    /* A soft sheen that slides across the glass now and then. */
+    .glass::after {
+      content: ""; position: absolute; inset: -40% auto -40% -30%; width: 30%;
+      background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.12), transparent);
+      transform: skewX(-20deg); animation: sheen 7s ease-in-out 2s infinite;
+    }
+    @keyframes sheen { 0% { left: -30%; } 40%, 100% { left: 130%; } }
     .track { position: relative; height: 2px; margin: 0 12.5%; border-radius: 2px; background: rgb(255 255 255 / 0.14); }
     .fill {
       position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 2px;
@@ -118,7 +135,7 @@
 
     @media (max-width: 640px) {
       .lede { font-size: 17px; }
-      .flow { margin-top: 48px; }
+      .flow { margin-top: 48px; padding: 26px 0 22px; }
       .label { font-size: 13px; }
       .label small { font-size: 12px; }
       .ghost { width: 150px; }
@@ -126,7 +143,7 @@
       .g3, .g4 { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      h1, .lede, .flow, .ghost, .fill, .step, .step .dot { animation: none !important; }
+      h1, .lede, .flow, .ghost, .fill, .step, .step .dot, .glass::after { animation: none !important; }
       .fill { width: 100%; }
       .step { opacity: 1; filter: none; }
       .dot { background: var(--sun); border-color: var(--sun); }
@@ -153,7 +170,8 @@
     <h1>Coming <span>soon</span></h1>
     <p class="lede">The marketplace and checkout for independent sellers.</p>
 
-    <div class="flow" role="img" aria-label="An order on SO BUY: the buyer orders, pays, gets a receipt and receives the product.">
+    <div class="flow" role="img" aria-label="A preview of what's coming, kept behind frosted glass.">
+      <div class="flow-inner" aria-hidden="true">
       <div class="track"><div class="fill"></div></div>
       <div class="steps">
         <div class="step s1"><span class="dot"></span><span class="label">Order<small>Brand starter kit</small></span></div>
@@ -161,6 +179,8 @@
         <div class="step s3"><span class="dot"></span><span class="label">Receipt<small>Tax included</small></span></div>
         <div class="step s4"><span class="dot"></span><span class="label">Delivered<small>In the library</small></span></div>
       </div>
+      </div>
+      <div class="glass"></div>
     </div>
   </main>
 
